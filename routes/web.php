@@ -6,7 +6,7 @@ use App\Http\Controllers\BikeController;
 
 Route::get('/', function () {
     return view('welcome');
-})->name('home');
+})->middleware('admin')->name('home');
 /*No sabemos todavía lo que responderá la ruta /dashboard, por lo que la comentamos de momento
 Route::get('/dashboard', [BikeController::class, '])
     ->middleware(['auth', 'verified'])
@@ -14,8 +14,12 @@ Route::get('/dashboard', [BikeController::class, '])
 */
 Route::get('/bikes', [BikeController::class, 'index'])->name('bikes.index');
 Route::get('/bikes/{bike}', [BikeController::class, 'show'])->name('bikes.show');
+Route::get('/acceso-denegado', function () {
+    return view ('error/denegado');
+})->name('acceso-denegado');
 
-Route::middleware('auth')->group(function () {
+
+Route::middleware(['auth', 'edad.minima'])->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');

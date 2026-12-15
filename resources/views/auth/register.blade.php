@@ -23,6 +23,14 @@
             </div>
 
             <div class="form-group">
+                <label for="fecha_nacimiento">Fecha de nacimiento</label>
+                <input id="fecha_nacimiento" class="form-input" type="date" name="fecha_nacimiento" value="{{ old('fecha_nacimiento') }}" max="{{ now()->format('Y-m-d') }}">
+                @error('fecha_nacimiento')
+                    <p class="form-error">{{ $message }}</p>
+                @enderror
+            </div>
+
+            <div class="form-group">
                 <label for="password">Contraseña</label>
                 <input id="password" class="form-input" type="password" name="password">
                 @error('password')
